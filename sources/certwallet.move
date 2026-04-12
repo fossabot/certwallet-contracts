@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Kutra Corporation
+// SPDX-License-Identifier: Apache-2.0
+
 module certwallet::certwallet {
     use sui::object::{Self, ID};
     use sui::tx_context::{Self, TxContext};

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Kutra Corporation
+// SPDX-License-Identifier: Apache-2.0
+
 module certwallet::types {
     use sui::object::{Self, UID, ID};
     use std::string::String;

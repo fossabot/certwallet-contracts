@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Kutra Corporation
+// SPDX-License-Identifier: Apache-2.0
+
 module certwallet::errors {
     const ENotAuthorized: u64 = 0;
     const EAlreadyIssued: u64 = 1;
