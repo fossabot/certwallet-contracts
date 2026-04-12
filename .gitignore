@@ -1,0 +1,13 @@
+# Sui build artifacts
+target/
+build/
+
+# Local configuration and keys
+.sui/
+client.yaml
+sui.keystore
+
+.DS_Store
+thumbs.db
+
+.env
