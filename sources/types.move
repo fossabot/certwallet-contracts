@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 module certwallet::types {
-    use sui::object::{Self, UID, ID};
     use std::string::String;
 
-    public struct AdminCap has key { id: UID }
+    public struct AdminCap has key, store { id: UID }
 
     public struct Certificate has key {
         id: UID,
@@ -13,36 +12,46 @@ module certwallet::types {
         institution: String,
         major: String,
         graduation_date: u64,
-        version: u64,
         verified: bool,
+        version: u64,
     }
 
     public struct Transcript has store, copy, drop {
         gpa: String,
         honors: bool,
-        credits: u64,
+        credits: u64
     }
 
-    // ====================== Constructor's ======================
-    public fun new_admin_cap(ctx: &mut TxContext): AdminCap {
-        AdminCap { id: object::new(ctx) }
+    // --- Constructor & Logic ---
+
+    public fun new_transcript_manual(gpa: String, honors: bool, credits: u64): Transcript {
+        Transcript { gpa, honors, credits }
     }
 
-    public fun new_certificate(
-        student_name: String,
-        institution: String,
-        major: String,
-        graduation_date: u64,
-        ctx: &mut TxContext
-    ): Certificate {
-        Certificate {
+    public fun create_and_transfer_admin(ctx: &mut TxContext, recipient: address) {
+        transfer::public_transfer(AdminCap { id: object::new(ctx) }, recipient);
+    }
+
+    public fun create_and_transfer_cert(
+        name: String, school: String, major: String, date: u64, recipient: address, ctx: &mut TxContext
+    ) {
+        let cert = Certificate {
             id: object::new(ctx),
-            student_name,
-            institution,
-            major,
-            graduation_date,
-            version: 1,
+            student_name: name,
+            institution: school,
+            major: major,
+            graduation_date: date,
             verified: false,
-        }
+            version: 1,
+        };
+        transfer::transfer(cert, recipient);
+    }
+
+    public fun borrow_uid_mut(cert: &mut Certificate): &mut UID {
+        &mut cert.id
+    }
+
+    public fun increment_version(cert: &mut Certificate) {
+        cert.version = cert.version + 1;
     }
 }

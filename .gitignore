@@ -1,13 +1,10 @@
-# Sui build artifacts
 target/
 build/
-
-# Local configuration and keys
+/tests/*.exp
 .sui/
 client.yaml
 sui.keystore
-
+Move.lock
 .DS_Store
 thumbs.db
-
 .env
