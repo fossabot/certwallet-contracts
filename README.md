@@ -3,6 +3,7 @@
 [![Sui Network](https://img.shields.io/badge/Blockchain-Sui-4A90E2?style=flat&logo=sui)](https://sui.io/)
 [![Move Language](https://img.shields.io/badge/Language-Move-FF4F00?style=flat&logo=move)](https://github.com/move-language/move)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache2.0-yellow.svg)](https://opensource.org/licenses/Apache-2.0)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FKutraCorporation%2Fcertwallet-contracts.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FKutraCorporation%2Fcertwallet-contracts?ref=badge_shield)
 
 CertWallet is a decentralized protocol and **Soulbound Token (SBT)** implementation built on the **Sui Network**, designed for the secure, permanent, and non-transferable storage of educational credentials such as diplomas, certificates, and awards. 
 
@@ -103,3 +104,5 @@ We welcome your contributions!
 
 ## License
 This project is licensed under the [Apache-2.0 License](LICENSE).
+
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FKutraCorporation%2Fcertwallet-contracts.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FKutraCorporation%2Fcertwallet-contracts?ref=badge_large)
